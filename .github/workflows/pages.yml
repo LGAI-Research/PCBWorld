@@ -1,0 +1,53 @@
+name: Deploy project page
+
+# Publishes the static site in github.io/ to GitHub Pages.
+# Requires: Settings > Pages > Build and deployment > Source = "GitHub Actions".
+
+on:
+  push:
+    branches: [github-io]
+    paths:
+      - "github.io/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+# Upload and deploy are separate jobs, with a wait and one retry: a freshly
+# uploaded artifact can take up to about a minute to become visible to
+# deploy-pages (https://github.com/actions/deploy-pages/issues/451).
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: github.io
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.first.outputs.page_url || steps.retry.outputs.page_url }}
+    steps:
+      - name: Wait for the artifact to become visible
+        run: sleep 30
+      - id: first
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before retrying
+        if: steps.first.outcome == 'failure'
+        run: sleep 90
+      - id: retry
+        if: steps.first.outcome == 'failure'
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteDiff Project Page</title>
+<meta name="description" content="Project page for RouteDiff, a constraint-aware latent diffusion transformer for PCB routing, part of the PCBWorld project site. It gives the method overview and visual comparisons of generated routes on whole boards, single nets and an industrial board. A research paper landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="sitenav" aria-label="Projects"><a href="index.html">PCBWorld</a><a href="pw-mcts.html">PW-MCTS</a><a href="routediff.html" aria-current="page">RouteDiff</a></nav>
+<header>
+  <h1 class="paper" style="max-width:none">RouteDiff: Constraint-Aware Latent Diffusion<br>Transformer for PCB Routing</h1>
+  <ul class="authors">
+    <li>Han-Seul Jeong<sup>1</sup></li><li>Youngjoon Park<sup>1</sup></li><li>Hyungseok Song<sup>1</sup></li><li>Won-Seok Choi<sup>1</sup></li><li>Seohui Bae<sup>1</sup></li>
+    <li>Junseok Park<sup>1</sup></li><li>Euihyuk Kim<sup>2</sup></li><li>Yungjun Kim<sup>3</sup></li><li>Soonyoung Lee<sup>1</sup></li>
+  </ul>
+  <div class="equal"><sup>1</sup>LG AI Research &nbsp; <sup>2</sup>LG Electronics (PRI) &nbsp; <sup>3</sup>LG Electronics</div>
+  <div class="affil"><img src="figs/lgair.png" width="720" height="125" alt="LG AI Research"></div>
+  <div class="venue"><b>NeurIPS 2026 Workshop on AI for Chip Design · Oral</b></div>
+  <div class="meta">
+    <a class="chip" href="https://openreview.net/forum?id=ZUfJrVxlpI"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>OpenReview</a>
+  </div>
+</header>
+
+<section aria-label="Overview">
+  <div class="body">
+    <p class="lead"><strong>RouteDiff</strong> formulates PCB routing as sequential conditional generation, where each target net is conditioned on the current routing state and its design constraints. A constraint-aware latent diffusion transformer generates the layer-aware routing image of each target net.</p>
+    <figure>
+      <div class="plate"><img src="figs/routediff-overview.png" width="1680" height="700" alt="Spatial context images for routing state, clearance and demand pass through a frozen VAE encoder, are concatenated with noise and denoised by DiT blocks that take design constraints and pad coordinates as conditions. A frozen VAE decoder outputs the routing image of the target net."></div>
+      <figcaption>A latent DiT sequentially generates the layer-aware routing image of each target net from three heterogeneous conditioning inputs: spatial context, scalar design constraints and target-pad coordinates.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Qualitative results</h2>
+  <div class="body">
+    <h3 style="margin-top:0">Whole-board routing</h3>
+    <figure>
+      <div class="plate"><img src="figs/routediff-boards.png" width="1700" height="832" alt="Six held-out boards in columns. Rows show the reference routing, the cGAN-P baseline with blurred traces, and RouteDiff with thin, sharp traces close to the reference."></div>
+      <figcaption>Six held-out boards. Rows: the reference routing, the strongest retrained baseline cGAN-P, and RouteDiff. Each target net is generated independently and the per-net outputs are overlaid, as raw outputs without binarization.</figcaption>
+    </figure>
+    <h3>Single nets across models</h3>
+    <figure>
+      <div class="plate"><img src="figs/routediff-qualitative.png" width="1680" height="890" alt="Three boards, each shown as the reference route and the raw outputs of cGAN-P, cGAN-H, DPM, DSB and RouteDiff. The GAN outputs are blurred, the diffusion baselines fragmented, and RouteDiff draws thin, connected traces."></div>
+      <figcaption>Raw routing images from each model, one target net per row. Green and blue traces lie on different copper layers.</figcaption>
+    </figure>
+    <h3>Industrial board</h3>
+    <figure>
+      <div class="plate"><img src="figs/routediff-industrial.png" width="1680" height="560" alt="A dense industrial board shown three ways: the expert reference routing, the cGAN-P output as blurred blobs, and the RouteDiff output with sharp traces and locally parallel trace patterns."></div>
+      <figcaption>A production PCB with expert-completed routing. RouteDiff produces sharp and coherent traces with consistent routing patterns, including locally parallel trace patterns.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="body">
+    <div class="bib">
+      <button type="button" class="copy" id="copy-bib">Copy</button>
+<pre id="bib-text">@inproceedings{jeong2026routediff,
+  title     = {RouteDiff: Constraint-Aware Latent Diffusion Transformer
+               for PCB Routing},
+  author    = {Jeong, Han-Seul and Park, Youngjoon and Song, Hyungseok and
+               Choi, Won-Seok and Bae, Seohui and Park, Junseok and
+               Kim, Euihyuk and Kim, Yungjun and Lee, Soonyoung},
+  booktitle = {NeurIPS 2026 Workshop on AI for Chip Design},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=ZUfJrVxlpI},
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 LG AI Research. All rights reserved. Part of the <a href="index.html">PCBWorld</a> project.</footer>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById("copy-bib"), src = document.getElementById("bib-text");
+  if (!btn || !src || !navigator.clipboard) return;
+  btn.addEventListener("click", function () {
+    navigator.clipboard.writeText(src.textContent).then(function () {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCBWorld Project Page</title>
+<meta name="description" content="Project page for the PCBWorld paper, a benchmark environment for engine-grounded PCB design automation built on KiCad. It is also the hub for the PW-MCTS and RouteDiff project pages. It opens with project news, lists the authors and links to the paper, code and models, and sets out how PCBWorld differs from earlier routing environments, presents the environment and the PCBWorld-Bench benchmark, shows demo videos of an agent routing real boards, and gives a quick-start snippet. A research paper landing page with figures, tables and a BibTeX entry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="sitenav" aria-label="Projects"><a href="index.html" aria-current="page">PCBWorld</a><a href="pw-mcts.html">PW-MCTS</a><a href="routediff.html">RouteDiff</a></nav>
+
+<header>
+  <h1><span>PCBWorld:</span></h1>
+  <p class="sub">A Benchmark Environment for Engine-Grounded PCB Design Automation</p>
+  <ul class="authors">
+    <li>Hyungseok Song<sup>*</sup></li><li>Junseok Park<sup>*</sup></li><li>Won-Seok Choi<sup>*</sup></li><li>Seohui Bae</li>
+    <li>Han-Seul Jeong</li><li>Youngjoon Park</li><li>Soonyoung Lee</li>
+  </ul>
+  <div class="equal"><sup>*</sup>Equal contribution</div>
+  <div class="affil"><img src="figs/lgair.png" width="720" height="124" alt="LG AI Research"></div>
+  <div class="venue"><b>AAAI-27 Main Technical Track</b><span>KDD 2026 Workshop on Evaluation and Trustworthiness of Agentic AI</span></div>
+  <div class="meta">
+    <a class="chip" href="https://github.com/LGAI-Research/PCBWorld/blob/main/PCBWorld.pdf"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i>Paper</a>
+    <a class="chip" href="https://arxiv.org/abs/2607.05915"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a>
+    <a class="chip" href="https://github.com/LGAI-Research/PCBWorld"><i class="fa-brands fa-github" aria-hidden="true"></i>Code</a>
+    <a class="chip" href="https://github.com/LGAI-Research/PCBWorld-Engine"><i class="fa-solid fa-gears" aria-hidden="true"></i>Engine</a>
+    <a class="chip" href="https://huggingface.co/LG-AI-Research/PCBWorld"><i class="fa-solid fa-cubes" aria-hidden="true"></i>Models</a>
+  </div>
+</header>
+
+<section>
+  <h2>News</h2>
+  <ul class="news">
+    <li><time>2026 <b class="new">New</b></time><span><a href="routediff.html">RouteDiff</a> and <a href="pw-mcts.html">PW-MCTS</a> accepted as oral presentations at the NeurIPS 2026 Workshop on AI for Chip Design</span></li>
+    <li><time>2026 <b class="new">New</b></time><span>Accepted to <a href="https://aaai.org/conference/aaai/aaai-27/">AAAI-27</a> Main Technical Track</span></li>
+    <li><time>2026</time><span>Public release: <a href="https://github.com/LGAI-Research/PCBWorld">PCBWorld v1.2.2</a>, <a href="https://github.com/LGAI-Research/PCBWorld-Engine">PCBWorld-Engine</a>, <a href="https://huggingface.co/LG-AI-Research/PCBWorld">Hugging Face checkpoints</a></span></li>
+    <li><time>2026</time><span>Accepted to KDD 2026 Workshop on Evaluation and Trustworthiness of Agentic AI</span></li>
+  </ul>
+</section>
+
+<section aria-label="Overview">
+  <div class="body">
+    <p class="lead"><strong>PCBWorld</strong> is an open-source, engine-grounded PCB routing environment built on KiCad. Agents route as an engineer does: one native engine operation per step, each followed by Design Rule Check (DRC) feedback.</p>
+    <figure>
+      <div class="plate"><img src="figs/overview.png" width="1002" height="318" alt="A human expert acts on the KiCad routing engine through the GUI and an AI agent acts through the API. Both read the board, issue an action such as make_track(P3,P4), and receive the updated board with the unconnected count dropping from 2 to 0."></div>
+      <figcaption>Agents act through the KiCad engine's native API and observe engine-computed feedback at every step.</figcaption>
+    </figure>
+    <div class="contrib">
+      <a class="panel" href="#environment">
+        <span class="tag">Environment</span>
+        <b>PCBWorld</b>
+        <p>KiCad's routing engine as a Gym environment for closed-loop RL and LLM agents.</p>
+        <ul><li><i>58</i> Python APIs</li><li><i>6</i> routing actions</li><li><i>38</i> DRC checks</li></ul>
+      </a>
+      <a class="panel" href="#benchmark">
+        <span class="tag">Benchmark</span>
+        <b>PCBWorld-Bench</b>
+        <p>Native <code>.kicad_pcb</code> boards scored by the engine; applicable to any routing method.</p>
+        <ul><li><i>679</i> real boards</li><li><i>2</i> synthetic generators</li><li><i>8</i> engine-checked metrics</li></ul>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <h2>Demo</h2>
+  <div class="body">
+    <p>A tool-using LLM agent (GPT-5.4, interactive mode) routes two real D3-A boards to completion.</p>
+    <div class="videos">
+      <figure>
+        <video controls muted loop playsinline preload="metadata" src="media/pcbworld-gpt-0018.mp4"></video>
+        <figcaption>Board <code>0018_hy_adapter</code>: the first net selection largely determines the outcome.</figcaption>
+      </figure>
+      <figure>
+        <video controls muted loop playsinline preload="metadata" src="media/pcbworld-gpt-0100.mp4"></video>
+        <figcaption>Board <code>0100_smt-zvs-driver_IH10-mc</code>: early planning avoids congestion.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Key features of PCBWorld</h2>
+  <div class="body">
+    <p><em>PCBWorld places the agent inside the engine loop in which an engineer works.</em></p>
+    <div class="scroll">
+      <table class="diff">
+        <thead><tr><th></th><th>Grid-action RL</th><th>Open-loop LLM generation</th><th class="ours-col">PCBWorld</th></tr></thead>
+        <tbody>
+          <tr><th>Action</th><td>One grid cell per step, or settings of a fixed auto-router</td><td>A full script or board file in a single pass</td><td class="ours-col">Native routing operations of the KiCad engine, one segment per step</td></tr>
+          <tr><th>Observation</th><td>Abstract grid or rendered image</td><td>Initial prompt only, no intermediate board state</td><td class="ours-col">Exact board state with KiCad's numeric values and hierarchy</td></tr>
+          <tr><th>Design rules</th><td>Hand-crafted geometric proxy</td><td>At most a verdict on the finished artifact</td><td class="ours-col">Engine DRC after every operation</td></tr>
+          <tr><th>Horizon</th><td>Grows with grid resolution</td><td class="no">–</td><td class="ours-col">Tied to routed segments, independent of resolution</td></tr>
+          <tr><th>Agents</th><td>RL</td><td>LLM</td><td class="ours-col">RL and tool-using LLM in one environment</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Capability comparison with prior environments</h3>
+    <div class="scroll">
+      <table class="cap">
+        <thead><tr><th>Environment</th><th>Task</th><th>Geometry</th><th class="c">DRC</th><th class="c">API</th><th class="c">RL</th><th class="c">LLM</th></tr></thead>
+        <tbody>
+          <tr class="ours"><td>PCBWorld (ours)</td><td>PCB</td><td>Gridless</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c yes">Yes</td></tr>
+          <tr><td>TREND (Zhou et al. 2025)</td><td>Chip</td><td>Grid</td><td class="c yes">Yes</td><td class="c no">–</td><td class="c yes">Yes</td><td class="c no">–</td></tr>
+          <tr><td>XRoute-Env (Zhou et al. 2023)</td><td>Chip</td><td>Grid</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c yes">Yes</td><td class="c no">–</td></tr>
+          <tr><td>Jumanji (Bonnet et al. 2024)</td><td>Abstract</td><td>Grid</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">Yes</td><td class="c no">–</td></tr>
+          <tr><td>PCB-Bench (Li et al. 2026)</td><td>PCB</td><td class="no">–</td><td class="c no">–</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="environment">
+  <h2><span class="tag">Environment</span>PCBWorld<a href="https://github.com/LGAI-Research/PCBWorld" title="PCBWorld on GitHub" style="margin-left:6px;font:500 13px/1 var(--body);vertical-align:baseline;color:var(--slate);text-decoration:none;white-space:nowrap"><i class="fa-solid fa-play" aria-hidden="true" style="font-size:8px;vertical-align:1px;margin-right:4px"></i>GitHub</a></h2>
+  <div class="body">
+    <p>PCBWorld wraps the KiCad engine as a Gym environment and formulates PCB routing as an MDP without surrogate abstraction.</p>
+    <ul class="findings quad">
+      <li><b>Native actions</b><span>Six action types map directly onto the engine's router.</span></li>
+      <li><b>Exact state</b><span>Observations preserve KiCad's exact coordinates and net → pad → coordinate hierarchy.</span></li>
+      <li><b>DRC-grounded reward</b><span>Rewards derive from the engine's DRV count, wirelength and via count.</span></li>
+      <li><b>RL and LLM wrappers</b><span>A single shared state serves RL policies and tool-using LLMs.</span></li>
+    </ul>
+    <figure>
+      <div class="plate"><img src="figs/wrappers.png" width="1908" height="546" alt="The board state is read through a state API into a dictionary with Board_static and Routing_geometry parts. The LLM wrapper serializes it into a prompt and the RL wrapper tokenizes it for a deep RL policy."></div>
+      <figcaption>Both wrappers re-encode one shared state dictionary for their agent.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="benchmark">
+  <h2><span class="tag">Benchmark</span>PCBWorld-Bench</h2>
+  <div class="body">
+    <p>PCBWorld-Bench evaluates geometric feasibility reasoning: every net connected, every trace within the design rules.</p>
+    <ul class="findings quad" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <li><b>Method-agnostic</b><span>The engine scores any completed board file, so rule-based routers, RL agents and LLMs share one protocol.</span></li>
+      <li><b>Synthetic to real</b><span>Two synthetic generators (D1 grid, D2 gridless) for training; 679 curated open-source boards (D3) for zero-shot evaluation.</span></li>
+      <li><b>Clean Pass</b><span>The primary metric requires full connectivity and zero design rule violations; seven further metrics cover quality, cost and failure modes.</span></li>
+    </ul>
+    <div class="pair">
+      <figure>
+        <div class="plate"><img src="figs/boards.png" width="1008" height="720" alt="Six example boards: a 10 by 10 grid board, a 50 by 50 grid board, a synthetic gridless board, and small, medium and large real open-source boards."></div>
+      </figure>
+      <figure style="min-width:0">
+      <div class="scroll">
+          <table>
+            <thead><tr><th>Dataset</th><th class="num">Train / valid / test</th><th class="num">Nets</th><th class="num">Pads</th><th class="num">Layers</th></tr></thead>
+            <tbody>
+              <tr><td>D1 Grid</td><td class="num">10,000 / 128 / 128</td><td class="num">5</td><td class="num">10</td><td class="num">1</td></tr>
+              <tr><td>D2 Gridless</td><td class="num">10,000 / 128 / 128</td><td class="num">4–6</td><td class="num">8–21</td><td class="num">2</td></tr>
+              <tr><td>D3-A Small</td><td class="num">– / – / 100</td><td class="num">2–13</td><td class="num">6–31</td><td class="num">2–4</td></tr>
+              <tr><td>D3-B Medium</td><td class="num">– / – / 287</td><td class="num">5–42</td><td class="num">31–100</td><td class="num">2–4</td></tr>
+              <tr><td>D3-C Large</td><td class="num">– / – / 292</td><td class="num">6–451</td><td class="num">101–2,103</td><td class="num">2–8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Synthetic grid (D1), synthetic gridless (D2) and real open-source (D3) boards.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Quick start</h2>
+  <div class="body">
+    <p>Clone the repository with its engine submodule, run the setup script, and step a board through the routing actions.</p>
+<div class="bib"><button type="button" class="copy">Copy</button>
+<pre>git clone --recursive https://github.com/LGAI-Research/PCBWorld.git pcbworld &amp;&amp; cd pcbworld
+bash tools/setup/setup_all.sh
+conda activate pcbworld &amp;&amp; export PYTHONPATH=build_rl/pcbnew/python/rl:. PCBWORLD_DATA_ROOT=$PWD/var/datasets</pre></div>
+<div class="bib"><button type="button" class="copy">Copy</button>
+<pre class="py"><span class="k">from</span> configs.loader.schema <span class="k">import</span> EnvConfig
+<span class="k">from</span> pcb_world.core.env <span class="k">import</span> PCBWorld
+<span class="k">from</span> pcb_world.core.action_schema <span class="k">import</span> ACT_NET_SELECT, ACT_START_ROUTE, ACT_MAKE_LINE, ACT_NET_END
+
+env = <span class="f">PCBWorld</span>(<span class="s">"tests/fixtures/simple_routing_board.kicad_pcb"</span>, EnvConfig.<span class="f">with_overrides</span>(max_steps=<span class="n">200</span>))
+obs, info = env.<span class="f">reset</span>(seed=<span class="n">0</span>)
+
+src, dst = obs[<span class="s">"board_static"</span>][<span class="s">"nets"</span>][<span class="s">"net_1"</span>][<span class="s">"pads"</span>].<span class="f">values</span>()
+(x0, y0), (x1, y1) = src[<span class="s">"center"</span>][<span class="s">"xy"</span>], dst[<span class="s">"center"</span>][<span class="s">"xy"</span>]
+
+<span class="k">for</span> action <span class="k">in</span> (
+    {<span class="s">"action_type"</span>: ACT_NET_SELECT, <span class="s">"net_id"</span>: <span class="n">1</span>},
+    {<span class="s">"action_type"</span>: ACT_START_ROUTE, <span class="s">"x_mm"</span>: x0, <span class="s">"y_mm"</span>: y0, <span class="s">"layer"</span>: src[<span class="s">"layer"</span>]},
+    {<span class="s">"action_type"</span>: ACT_MAKE_LINE, <span class="s">"x_mm"</span>: x1, <span class="s">"y_mm"</span>: y1, <span class="s">"routing_mode"</span>: <span class="n">2</span>},
+    {<span class="s">"action_type"</span>: ACT_NET_END},
+):
+    obs, reward, terminated, truncated, info = env.<span class="f">step</span>(action)</pre></div>
+    <p>Licenses: code under BSD-3-Clause; PCBWorld-Engine under GPLv3; checkpoints under a research-use license. Setup details are given in the <a href="https://github.com/LGAI-Research/PCBWorld/blob/main/docs/QUICKSTART.md">quick-start guide</a>.</p>
+  </div>
+</section>
+
+<section id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="body">
+    <div class="bib">
+      <button type="button" class="copy" id="copy-bib">Copy</button>
+<pre id="bib-text">@inproceedings{song2026pcbworld,
+  title     = {PCBWorld: A Benchmark Environment for Engine-Grounded
+               PCB Design Automation},
+  author    = {Song, Hyungseok and Park, Junseok and Choi, Won-Seok and
+               Bae, Seohui and Jeong, Han-Seul and Park, Youngjoon and
+               Lee, Soonyoung},
+  booktitle = {KDD 2026 Workshop on Evaluation and Trustworthiness of
+               Agentic AI},
+  year      = {2026},
+  note      = {arXiv:2607.05915},
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>See also</h2>
+  <div class="cards">
+    <a class="card" href="pw-mcts.html">
+      <span class="tag">NeurIPS 2026 Workshop · Oral</span>
+      <b>PW-MCTS</b>
+      <p>Policy-guided Monte-Carlo tree search that refines a pretrained routing policy per board at test time, directly on the PCBWorld engine.</p>
+      <span class="more">Project page and demo →</span>
+    </a>
+    <a class="card" href="routediff.html">
+      <span class="tag">NeurIPS 2026 Workshop · Oral</span>
+      <b>RouteDiff</b>
+      <p>Constraint-aware latent diffusion transformer that generates each net's route from the board state and design constraints; evaluated on PCBWorld-Bench D3 boards.</p>
+      <span class="more">Project page →</span>
+    </a>
+  </div>
+</section>
+
+<footer>© 2026 LG AI Research. All rights reserved. Contact: yj.park@lgresearch.ai</footer>
+</div>
+
+<script>
+document.querySelectorAll(".bib .copy").forEach(function (copyBtn) {
+  copyBtn.addEventListener("click", function () {
+    var text = copyBtn.parentNode.querySelector("pre").textContent;
+    navigator.clipboard.writeText(text).then(
+      function () { copyBtn.textContent = "Copied"; setTimeout(function () { copyBtn.textContent = "Copy"; }, 1500); },
+      function () { copyBtn.textContent = "Select the text to copy"; }
+    );
+  });
+});
+</script>
+</body>
+</html>

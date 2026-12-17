@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PW-MCTS Project Page</title>
+<meta name="description" content="Project page for PW-MCTS, policy-guided Monte-Carlo tree search for CAD-grounded PCB routing, part of the PCBWorld project site. It gives the method overview and a gallery of demo videos of the search routing real boards. A research paper landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="sitenav" aria-label="Projects"><a href="index.html">PCBWorld</a><a href="pw-mcts.html" aria-current="page">PW-MCTS</a><a href="routediff.html">RouteDiff</a></nav>
+<header>
+  <h1 class="paper" style="max-width:none">Policy-Guided Monte-Carlo Tree Search<br>for CAD-Grounded PCB Routing</h1>
+  <ul class="authors">
+    <li>Won-Seok Choi</li><li>Hyungseok Song</li><li>Han-Seul Jeong</li><li>Seohui Bae</li>
+    <li>Junseok Park</li><li>Youngjoon Park</li><li>Soonyoung Lee</li>
+  </ul>
+  <div class="affil"><img src="figs/lgair.png" width="720" height="125" alt="LG AI Research"></div>
+  <div class="venue"><b>NeurIPS 2026 Workshop on AI for Chip Design · Oral</b></div>
+  <div class="meta">
+    <a class="chip" href="https://openreview.net/forum?id=6ATbREnNWu"><i class="fa-solid fa-file-lines" aria-hidden="true"></i>OpenReview</a>
+  </div>
+</header>
+
+<section aria-label="Overview">
+  <div class="body">
+    <p class="lead"><strong>PW-MCTS</strong> is a policy-guided Monte-Carlo tree search method that refines a pretrained routing policy at test time. It compares alternative trajectories over the compact, connection-level action space exposed by a CAD engine, using the policy as the prior and its critic for leaf evaluation. The search runs directly on PCBWorld.</p>
+    <figure>
+      <div class="plate"><img src="figs/pwmcts-overview.png" width="1680" height="600" alt="A PPO-pretrained decoder-only Transformer provides an actor and a critic. The critic is calibrated per board from on-policy rollouts, the actor gives a Gumbel-perturbed prior, and Gumbel MCTS expands engine actions such as start_route and make_line, filters invalid actions and backs up calibrated values."></div>
+      <figcaption>A PPO-pretrained actor–critic supplies both the search prior and the leaf value. Leaf values are first calibrated on the target board, then combined with the path reward in the backup.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Demo</h2>
+  <div class="body">
+    <p>PW-MCTS routing six real boards on the CAD engine. Each thumbnail shows the routed board after post-processing; select one to watch the full search.</p>
+    <ul class="gallery">
+      <li><button type="button" class="thumb" data-video="media/pwmcts-mavbridge.mp4" data-title="mavbridge">
+        <span class="shot"><img src="figs/pwmcts-mavbridge.png" width="842" height="594" alt="Board mavbridge as routed by PW-MCTS, after post-processing: all connections routed."><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+        <b>mavbridge</b><span class="stat">64 connections · 217 decisions</span>
+      </button></li>
+      <li><button type="button" class="thumb" data-video="media/pwmcts-rn2483.mp4" data-title="RN2483shield">
+        <span class="shot"><img src="figs/pwmcts-rn2483.png" width="843" height="660" alt="Board RN2483shield as routed by PW-MCTS, after post-processing: all connections routed."><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+        <b>RN2483shield</b><span class="stat">48 connections · 121 decisions</span>
+      </button></li>
+      <li><button type="button" class="thumb" data-video="media/pwmcts-relay.mp4" data-title="audio_relay_input_switch">
+        <span class="shot"><img src="figs/pwmcts-relay.png" width="318" height="772" alt="Board audio_relay_input_switch as routed by PW-MCTS, after post-processing: all connections routed."><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+        <b>audio_relay_input_switch</b><span class="stat">41 connections · 141 decisions</span>
+      </button></li>
+      <li><button type="button" class="thumb" data-video="media/pwmcts-mpu9150.mp4" data-title="MOD-MPU9150">
+        <span class="shot"><img src="figs/pwmcts-mpu9150.png" width="835" height="625" alt="Board MOD-MPU9150 as routed by PW-MCTS, after post-processing: all connections routed."><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+        <b>MOD-MPU9150</b><span class="stat">38 connections · 99 decisions</span>
+      </button></li>
+      <li><button type="button" class="thumb" data-video="media/pwmcts-attiny461.mp4" data-title="ATtiny461Breakout">
+        <span class="shot"><img src="figs/pwmcts-attiny461.png" width="567" height="769" alt="Board ATtiny461Breakout as routed by PW-MCTS, after post-processing: all connections routed."><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+        <b>ATtiny461Breakout</b><span class="stat">38 connections · 113 decisions</span>
+      </button></li>
+      <li><button type="button" class="thumb" data-video="media/pwmcts-i2c-bridge.mp4" data-title="yamsek_i2c_bridge">
+        <span class="shot"><img src="figs/pwmcts-i2c-bridge.png" width="447" height="778" alt="Board yamsek_i2c_bridge as routed by PW-MCTS, after post-processing: all connections routed."><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+        <b>yamsek_i2c_bridge</b><span class="stat">34 connections · 97 decisions</span>
+      </button></li>
+    </ul>
+  </div>
+  <dialog class="player" aria-label="Demo video">
+    <div class="bar"><b></b><button type="button" class="close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+    <video controls playsinline preload="none"></video>
+  </dialog>
+</section>
+
+<section id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="body">
+    <div class="bib">
+      <button type="button" class="copy" id="copy-bib">Copy</button>
+<pre id="bib-text">@inproceedings{choi2026pwmcts,
+  title     = {Policy-Guided Monte-Carlo Tree Search for CAD-Grounded
+               PCB Routing},
+  author    = {Choi, Won-Seok and Song, Hyungseok and Jeong, Han-Seul and
+               Bae, Seohui and Park, Junseok and Park, Youngjoon and
+               Lee, Soonyoung},
+  booktitle = {NeurIPS 2026 Workshop on AI for Chip Design},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=6ATbREnNWu},
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 LG AI Research. All rights reserved. Part of the <a href="index.html">PCBWorld</a> project.</footer>
+</div>
+<script>
+(function () {
+  var dlg = document.querySelector("dialog.player");
+  if (!dlg) return;
+  var vid = dlg.querySelector("video"), title = dlg.querySelector(".bar b");
+  document.querySelectorAll(".gallery .thumb").forEach(function (b) {
+    b.addEventListener("click", function () {
+      title.textContent = b.dataset.title;
+      vid.src = b.dataset.video;
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      var p = vid.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
+  function shut() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  dlg.querySelector(".close").addEventListener("click", shut);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) shut(); });
+  dlg.addEventListener("close", function () { vid.pause(); vid.removeAttribute("src"); vid.load(); });
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("copy-bib"), src = document.getElementById("bib-text");
+  if (!btn || !src || !navigator.clipboard) return;
+  btn.addEventListener("click", function () {
+    navigator.clipboard.writeText(src.textContent).then(function () {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>
