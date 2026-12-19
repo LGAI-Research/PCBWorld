@@ -1,5 +1,7 @@
 # PCBWorld
 
+[![AAAI 2027 Main Track](https://img.shields.io/badge/AAAI%202027-Main%20Track-4F46E5)](https://arxiv.org/abs/2607.05915)
+[![Checkpoints](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Checkpoints-FFD21E)](https://huggingface.co/LG-AI-Research/PCBWorld)
 [![PCBWorld version](https://img.shields.io/github/v/tag/LGAI-Research/PCBWorld?label=PCBWorld&color=blue)](https://github.com/LGAI-Research/PCBWorld/tags)
 [![KiCad 9.0.8](https://img.shields.io/badge/KiCad-9.0.8-314CB0)](https://www.kicad.org/)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)](https://www.python.org/)
@@ -158,20 +160,19 @@ Third-party notices: [Notice.md](Notice.md).
 
 ## Citation
 
-Accepted to the KDD 2026 Workshop on Evaluation and Trustworthiness of Agentic AI
+Accepted to the AAAI 2027 main track
 ([arXiv:2607.05915](https://arxiv.org/abs/2607.05915), [PCBWorld.pdf](PCBWorld.pdf)).
 
 ```bibtex
-@inproceedings{song2026pcbworld,
-  title     = {PCBWorld: A Benchmark Environment for Engine-Grounded
-               PCB Design Automation},
+@inproceedings{song2027pcbworld,
+  title     = {{PCBWorld}: A Benchmark Environment for Engine-Grounded
+               {PCB} Routing Automation},
   author    = {Song, Hyungseok and Park, Junseok and Choi, Won-Seok and
                Bae, Seohui and Jeong, Han-Seul and Park, Youngjoon and
                Lee, Soonyoung},
-  booktitle = {KDD 2026 Workshop on Evaluation and Trustworthiness of
-               Agentic AI},
-  year      = {2026},
-  note      = {arXiv:2607.05915},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2607.05915},
 }
 ```
 
